@@ -31,7 +31,9 @@
   // previous page/section is restored exactly (like the native back gesture).
   // Otherwise fall back to the "← Inici" link (or the site home).
   function goBack() {
-    var sameOrigin = document.referrer && document.referrer.indexOf(location.origin) === 0;
+    var sameOrigin = false;
+    try { sameOrigin = !!document.referrer && new URL(document.referrer).origin === location.origin; }
+    catch (e) { /* malformed referrer: treat as external */ }
     if (sameOrigin && window.history.length > 1) {
       window.history.back();
       return;

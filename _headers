@@ -1,0 +1,8 @@
+# Netlify response headers (https://docs.netlify.com/routing/headers/)
+# A full Content-Security-Policy (script-src) isn't set yet: the pages still use
+# inline onclick handlers, GTM and the Instagram embed.
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
