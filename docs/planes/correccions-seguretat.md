@@ -26,8 +26,8 @@ Fitxer: `assets/js/botiga.js`.
    `addEventListener`) per a les línies del carret. Avui no és explotable per si sol, però amplifica qualsevol
    altra injecció.
 
-**Estat**: fet. Les 24 comprovacions automàtiques passen (flux normal, `+`/`−`/treure, «pagat», canvi d'idioma,
-entrades guardades incorrectes i la prova de regressió). Falta la prova manual.
+**Estat**: fusionada (PR #30). 24 comprovacions automàtiques i prova manual en local. Falta una comanda real
+de prova a producció.
 
 **Proves en local** (`npm run dev`):
 - Flux normal: afegir productes, `+`/`−`/treure, fer una comanda de prova i comprovar que surt el número i que
@@ -46,6 +46,10 @@ entrades guardades incorrectes i la prova de regressió). Falta la prova manual.
 3. **`window.open(..., '_blank')` → `'noopener,noreferrer'`** a `index.html` (≈17 llocs).
 4. **`assets/js/swipe-back.js`**: comparar l'origen amb `new URL(document.referrer).origin` en lloc del prefix.
 5. **`.gitignore`**: afegir `.env*`, `*.pem`, `*.key` i `images/`.
+
+**Estat**: fet a `millora/seguretat-enduriment`. Comprovat amb un navegador headless: markercluster carrega amb SRI
+(hashos iguals a unpkg i jsDelivr) i les finestres obertes amb `noopener` no tenen `window.opener`. Les
+capçaleres de `_headers` només es poden comprovar després del desplegament (`curl -I`).
 
 ## Més endavant (sense PR ara)
 

@@ -72,8 +72,8 @@ Orientativa. La fase de reconeixement és la que la fixa de debò.
   - [x] Pas 4: troballa de la botiga reproduïda en local (navegador headless, sense xarxa) sobre `534a055`.
     Producció no té CSP ni `X-Frame-Options`, així que res no la mitigava.
   - [ ] Pas 5: resum a `docs/auditoria-seguretat-2026-12.md`.
-  - [ ] Pas 6: [`correccions-seguretat.md`](correccions-seguretat.md). PR 1 (botiga) feta a
-    `millora/seguretat-botiga`; falta la PR 2 (enduriment).
+  - [ ] Pas 6: [`correccions-seguretat.md`](correccions-seguretat.md). PR 1 (botiga) fusionada
+    (#30); PR 2 (enduriment) a `millora/seguretat-enduriment`.
 
 ## Riscos i limitacions
 
