@@ -47,9 +47,9 @@ de prova a producció.
 4. **`assets/js/swipe-back.js`**: comparar l'origen amb `new URL(document.referrer).origin` en lloc del prefix.
 5. **`.gitignore`**: afegir `.env*`, `*.pem`, `*.key` i `images/`.
 
-**Estat**: fet a `millora/seguretat-enduriment`. Comprovat amb un navegador headless: markercluster carrega amb SRI
-(hashos iguals a unpkg i jsDelivr) i les finestres obertes amb `noopener` no tenen `window.opener`. Les
-capçaleres de `_headers` només es poden comprovar després del desplegament (`curl -I`).
+**Estat**: fusionada (PR #31) i desplegada; capçaleres comprovades amb `curl -I` l'1 de desembre de 2026.
+Comprovat abans amb un navegador headless: markercluster carrega amb SRI (hashos iguals a unpkg i jsDelivr) i
+les finestres obertes amb `noopener` no tenen `window.opener`.
 
 ## Més endavant (sense PR ara)
 
