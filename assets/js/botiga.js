@@ -84,6 +84,22 @@
   }
 
   /* ---- Rendering ---- */
+  // Build an element with an optional class and text. Values from localStorage or the URL
+  // always go through textContent, never innerHTML.
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function button(className, text, onClick) {
+    var b = el('button', className, text);
+    b.type = 'button';
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
   function renderCart() {
     var cart = loadCart();
     var count = cartCount();
@@ -100,30 +116,36 @@
     // Drawer lines
     var body = document.getElementById('cart-lines');
     if (body) {
+      body.textContent = '';
       if (!cart.length) {
-        body.innerHTML = '<div class="cart-empty" data-i18n="botiga.cart.empty">' + t('botiga.cart.empty') + '</div>';
+        var empty = el('div', 'cart-empty', t('botiga.cart.empty'));
+        empty.setAttribute('data-i18n', 'botiga.cart.empty');
+        body.appendChild(empty);
       } else {
-        body.innerHTML = cart.map(function (l) {
+        cart.forEach(function (l) {
           var meta = [];
           if (l.size) meta.push(t('botiga.cart.size') + ' ' + l.size);
           if (l.type === 'prereserva') meta.unshift(t('botiga.prereserva.tag'));
-          return '' +
-            '<div class="cart-line">' +
-              '<div class="cart-line-info">' +
-                '<div class="cart-line-name">' + lineName(l) + '</div>' +
-                (meta.length ? '<div class="cart-line-meta">' + meta.join(' · ') + '</div>' : '') +
-                '<div class="cart-line-bottom">' +
-                  '<div class="qty-stepper">' +
-                    '<button type="button" onclick="JABotiga.dec(\'' + l.key + '\')">−</button>' +
-                    '<span class="qty-val">' + l.qty + '</span>' +
-                    '<button type="button" onclick="JABotiga.inc(\'' + l.key + '\')">+</button>' +
-                  '</div>' +
-                  '<span class="cart-line-price">' + (l.price * l.qty) + '€</span>' +
-                '</div>' +
-                '<button type="button" class="cart-line-remove" onclick="JABotiga.remove(\'' + l.key + '\')">' + t('botiga.cart.remove') + '</button>' +
-              '</div>' +
-            '</div>';
-        }).join('');
+
+          var stepper = el('div', 'qty-stepper');
+          stepper.appendChild(button('', '−', function () { changeLineQty(l.key, -1); }));
+          stepper.appendChild(el('span', 'qty-val', l.qty));
+          stepper.appendChild(button('', '+', function () { changeLineQty(l.key, 1); }));
+
+          var bottom = el('div', 'cart-line-bottom');
+          bottom.appendChild(stepper);
+          bottom.appendChild(el('span', 'cart-line-price', (l.price * l.qty) + '€'));
+
+          var info = el('div', 'cart-line-info');
+          info.appendChild(el('div', 'cart-line-name', lineName(l)));
+          if (meta.length) info.appendChild(el('div', 'cart-line-meta', meta.join(' · ')));
+          info.appendChild(bottom);
+          info.appendChild(button('cart-line-remove', t('botiga.cart.remove'), function () { removeLine(l.key); }));
+
+          var line = el('div', 'cart-line');
+          line.appendChild(info);
+          body.appendChild(line);
+        });
       }
     }
 
@@ -139,13 +161,18 @@
   function renderCheckoutSummary() {
     var wrap = document.getElementById('checkout-summary');
     if (!wrap) return;
-    var cart = loadCart();
-    var rows = cart.map(function (l) {
+    wrap.textContent = '';
+    loadCart().forEach(function (l) {
       var label = lineName(l) + (l.size ? ' · ' + t('botiga.cart.size') + ' ' + l.size : '') + ' ×' + l.qty;
-      return '<div class="cs-line"><span>' + label + '</span><span>' + (l.price * l.qty) + '€</span></div>';
-    }).join('');
-    rows += '<div class="cs-line cs-total"><span>' + t('botiga.checkout.total') + '</span><span class="cs-amount">' + cartTotal() + '€</span></div>';
-    wrap.innerHTML = rows;
+      var row = el('div', 'cs-line');
+      row.appendChild(el('span', '', label));
+      row.appendChild(el('span', '', (l.price * l.qty) + '€'));
+      wrap.appendChild(row);
+    });
+    var totalRow = el('div', 'cs-line cs-total');
+    totalRow.appendChild(el('span', '', t('botiga.checkout.total')));
+    totalRow.appendChild(el('span', 'cs-amount', cartTotal() + '€'));
+    wrap.appendChild(totalRow);
     updateDeliveryVisibility();
   }
 
@@ -179,6 +206,10 @@
     var hasPre = loadCart().some(function (l) { return l.type === 'prereserva'; });
     return (hasPre ? 'JAB-PRE-' : 'JAB-') + ymd + '-' + rnd;
   }
+  // Only numbers with the shape genOrderNumber produces are accepted from the URL or
+  // localStorage.
+  var ORDER_NUM_RE = /^JAB-(PRE-)?\d{8}-\d{4}$/;
+  function isValidOrderNum(num) { return typeof num === 'string' && ORDER_NUM_RE.test(num); }
 
   /* ---- Serialize cart for the email ---- */
   function serializeCart() {
@@ -365,6 +396,7 @@
       renderCart();                           // refresh cart UI (FAB badge, drawer, checkout summary)
       closeCart();                            // close the drawer if it was left open
       var num = params.get('num') || '';
+      if (!isValidOrderNum(num)) num = '';
       // Make sure the number Netlify redirected back with is in the pending list
       // (covers the case where localStorage was unavailable at submit time).
       if (num) addLastOrder({ num: num, items: '', total: '', date: new Date().toISOString() });
@@ -398,9 +430,11 @@
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(LAST_ORDER_KEY) || 'null'); } catch (e) { raw = null; }
     if (!raw) return [];
-    if (Array.isArray(raw)) return raw.filter(function (o) { return o && o.num; });
-    if (raw.num) return [raw];   // migrate legacy single-object format
-    return [];
+    if (!Array.isArray(raw)) raw = [raw];   // migrate legacy single-object format
+    var list = raw.filter(function (o) { return o && isValidOrderNum(o.num); });
+    // Drop anything that isn't a real order number, so bad entries don't stay stored.
+    if (list.length !== raw.length) saveLastOrders(list);
+    return list;
   }
 
   function saveLastOrders(list) {
@@ -408,7 +442,7 @@
   }
 
   function addLastOrder(order) {
-    if (!order || !order.num) return;
+    if (!order || !isValidOrderNum(order.num)) return;
     var list = loadLastOrders();
     var exists = list.some(function (o) { return o.num === order.num; });
     if (!exists) { list.push(order); saveLastOrders(list); }
@@ -419,25 +453,26 @@
     if (!box) return;
     var listEl = document.getElementById('botiga-last-order-list');
     var list = loadLastOrders();
+    if (listEl) listEl.textContent = '';
     if (!list.length) {
       box.style.display = 'none';
-      if (listEl) listEl.innerHTML = '';
       return;
     }
     if (listEl) {
-      listEl.innerHTML = list.map(function (o) {
-        var total = o.total ? ' · <b class="lon-total">' + o.total + '</b>' : '';
-        return '' +
-          '<div class="lon-item">' +
-            '<div class="lon-item-info">' +
-              '<span class="lon-numlabel">' + t('botiga.lastorder.num') + '</span> ' +
-              '<b class="lon-num">' + o.num + '</b>' + total +
-            '</div>' +
-            '<button type="button" class="lon-dismiss" onclick="JABotiga.clearLastOrder(\'' + o.num + '\')">' +
-              t('botiga.lastorder.paid') +
-            '</button>' +
-          '</div>';
-      }).join('');
+      list.forEach(function (o) {
+        var info = el('div', 'lon-item-info');
+        info.appendChild(el('span', 'lon-numlabel', t('botiga.lastorder.num')));
+        info.appendChild(document.createTextNode(' '));
+        info.appendChild(el('b', 'lon-num', o.num));
+        if (o.total) {
+          info.appendChild(document.createTextNode(' · '));
+          info.appendChild(el('b', 'lon-total', o.total));
+        }
+        var item = el('div', 'lon-item');
+        item.appendChild(info);
+        item.appendChild(button('lon-dismiss', t('botiga.lastorder.paid'), function () { clearLastOrder(o.num); }));
+        listEl.appendChild(item);
+      });
     }
     box.style.display = '';
   }
