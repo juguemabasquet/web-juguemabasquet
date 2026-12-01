@@ -68,12 +68,12 @@ Orientativa. La fase de reconeixement és la que la fixa de debò.
     fora del repo, i no s'han de copiar aquí mentre no estigui arreglada.
   - 1 candidata rebutjada.
   - 15 notes d'enduriment: capçaleres i CSP, SRI de markercluster, `noopener`, `.gitignore`…
-- **Pendent**:
+- **Passos 4-6**:
   - [x] Pas 4: troballa de la botiga reproduïda en local (navegador headless, sense xarxa) sobre `534a055`.
     Producció no té CSP ni `X-Frame-Options`, així que res no la mitigava.
-  - [ ] Pas 5: resum a `docs/auditoria-seguretat-2026-12.md`.
-  - [ ] Pas 6: [`correccions-seguretat.md`](correccions-seguretat.md). PR 1 (botiga) fusionada
-    (#30); PR 2 (enduriment) a `millora/seguretat-enduriment`.
+  - [x] Pas 5: resum a [`../auditoria-seguretat-2026-12.md`](../auditoria-seguretat-2026-12.md).
+  - [x] Pas 6: [`correccions-seguretat.md`](correccions-seguretat.md). PR #30 (botiga) i PR #31 (enduriment)
+    fusionades i desplegades; capçaleres comprovades a producció l'1 de desembre de 2026.
 
 ## Riscos i limitacions
 
