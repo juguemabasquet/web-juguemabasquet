@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--
+  Torneig 3x3 Can Dragó (19/12/2026), a partir de la pàgina oberta del 3x3
+  Carmelites (git show 0902a6e~1:events/3x3-carmelites-2026/index.html).
+  TODO preu: provisional (15€ per jugador).
+  Tancament automàtic: data-tancament del botó d'inscripció.
+-->
+<title>Torneig 3x3 · Can Dragó · 19 Desembre 2026 · Juguem a Bàsquet</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/events.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-left">
+    <a href="../../index.html" class="header-back" data-i18n="f.back">← Inici</a>
+    <a href="../../index.html" class="header-logo">
+      <img src="../../assets/logos/logo-small.png" alt="Juguem a Bàsquet" style="width:38px;height:38px;border-radius:9px;flex-shrink:0;">
+      <div>
+        <div class="header-logo-text">Juguem a Bàsquet</div>
+        <div class="header-logo-sub" data-i18n="f.sub">Associació · Badalona</div>
+      </div>
+    </a>
+  </div>
+  <div class="header-right">
+    <div class="lang-switcher">
+      <button class="lang-btn" onclick="setLang('ca')">CA</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO (compact 2-column) -->
+<main class="event-hero">
+
+  <!-- Poster (click to enlarge) -->
+  <div class="event-poster" id="poster-trigger" role="button" tabindex="0" aria-label="Amplia el cartell">
+    <picture>
+      <source srcset="../../assets/events/cartell-3x3-can-drago-desembre.webp" type="image/webp">
+      <img src="../../assets/events/cartell-3x3-can-drago-desembre.png" alt="Cartell Torneig 3x3 Can Dragó Barcelona 19 desembre 2026" width="1414" height="1999" fetchpriority="high" decoding="async">
+    </picture>
+    <span class="zoom-hint"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg><span data-i18n="c.zoom">Amplia</span></span>
+  </div>
+
+  <!-- Info -->
+  <div class="event-details">
+    <div class="hero-eyebrow"><span data-i18n="f.badge" id="event-badge">Inscripcions obertes</span></div>
+    <div class="event-titlerow">
+      <span class="event-ball">🏀</span>
+      <h1 class="event-title">3<span>x</span>3</h1>
+    </div>
+    <p class="event-sub" data-i18n="f.hero.sub">Inscripció · Bàsquet de carrer</p>
+
+    <div class="event-meta">
+      <span class="meta-pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="f.date">19 de desembre de 2026</span></span>
+      <span class="meta-pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="f.time">Tarda</span></span>
+      <a class="meta-pill" href="https://maps.app.goo.gl/LNzmNGzV5Y7c3d4w9" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="f.location">Complex Esportiu Can Dragó · Barcelona</span></a>
+      <span class="meta-pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7a6 6 0 1 0 0 10"/><path d="M4 11h9M4 15h7"/></svg><span data-i18n="f.price">15€ per jugador</span></span>
+    </div>
+
+    <!-- Premi -->
+    <div class="event-prizes">
+      <div class="prizes-label"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span data-i18n="c.prizes.label">Premi</span></div>
+      <div class="prize-grid">
+        <div class="prize-row gold">
+          <div class="prize-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.11"/></svg></div>
+          <div><div class="prize-name" data-i18n="c.prizes.winner">Equip guanyador</div><div class="prize-val" data-i18n="c.prizes.winnerval">S'emporta tot el que es recapti amb les inscripcions</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="event-cta">
+      <a href="inscripcio.html" class="cta-btn" id="cta-inscripcio" data-tancament="2026-12-19T12:00:00+01:00" data-i18n="c.cta">Inscriu el teu equip →</a>
+      <a href="https://www.instagram.com/juguemabasquet/" target="_blank" rel="noopener" class="cta-secondary" data-i18n="c.ig">Segueix @juguemabasquet per més info →</a>
+    </div>
+  </div>
+</main>
+
+<!-- Poster lightbox -->
+<div class="poster-lightbox" id="poster-lightbox" aria-hidden="true">
+  <button class="lb-close" id="lb-close" aria-label="Tanca">×</button>
+  <picture>
+    <source srcset="../../assets/events/cartell-3x3-can-drago-desembre.webp" type="image/webp">
+    <img src="../../assets/events/cartell-3x3-can-drago-desembre.png" alt="Cartell Torneig 3x3 Can Dragó Barcelona 19 desembre 2026" width="1414" height="1999" loading="lazy" decoding="async">
+  </picture>
+</div>
+
+<script>
+const TRAD = {
+  ca: {
+    'f.sub': 'Associació · Badalona',
+    'f.back': '← Inici',
+    'f.badge': 'Inscripcions obertes',
+    'f.badge.closed': 'Inscripcions tancades',
+    'f.hero.sub': 'Inscripció · Bàsquet de carrer',
+    'f.date': '19 de desembre de 2026',
+    'f.time': 'Tarda', 'f.location': 'Complex Esportiu Can Dragó · Barcelona',
+    'f.price': '15€ per jugador',
+    'c.zoom': 'Amplia',
+    'c.cta': 'Inscriu el teu equip →', 'c.cta.closed': 'Inscripcions tancades',
+    'c.ig': 'Segueix @juguemabasquet per més info →',
+    'c.prizes.label': 'Premi',
+    'c.prizes.winner': 'Equip guanyador', 'c.prizes.winnerval': "S'emporta tot el que es recapti amb les inscripcions",
+  },
+  en: {
+    'f.sub': 'Association · Badalona',
+    'f.back': '← Home',
+    'f.badge': 'Registrations open',
+    'f.badge.closed': 'Registrations closed',
+    'f.hero.sub': 'Registration · Street basketball',
+    'f.date': '19 December 2026',
+    'f.time': 'Afternoon', 'f.location': 'Can Dragó Sports Centre · Barcelona',
+    'f.price': '15€ per player',
+    'c.zoom': 'Zoom',
+    'c.cta': 'Sign up your team →', 'c.cta.closed': 'Registrations closed',
+    'c.ig': 'Follow @juguemabasquet for more info →',
+    'c.prizes.label': 'Prize',
+    'c.prizes.winner': 'Winning team', 'c.prizes.winnerval': 'Takes all the money raised from registrations',
+  },
+  es: {
+    'f.sub': 'Asociación · Badalona',
+    'f.back': '← Inicio',
+    'f.badge': 'Inscripciones abiertas',
+    'f.badge.closed': 'Inscripciones cerradas',
+    'f.hero.sub': 'Inscripción · Básquet de calle',
+    'f.date': '19 de diciembre de 2026',
+    'f.time': 'Tarde', 'f.location': 'Complejo Deportivo Can Dragó · Barcelona',
+    'f.price': '15€ por jugador',
+    'c.zoom': 'Ampliar',
+    'c.cta': 'Inscribe a tu equipo →', 'c.cta.closed': 'Inscripciones cerradas',
+    'c.ig': 'Sigue @juguemabasquet para más info →',
+    'c.prizes.label': 'Premio',
+    'c.prizes.winner': 'Equipo ganador', 'c.prizes.winnerval': 'Se lleva todo lo recaudado con las inscripciones',
+  }
+};
+
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  localStorage.setItem('jab-lang', lang);
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+  });
+  const t = TRAD[lang] || TRAD.ca;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.getAttribute('data-i18n')];
+    if (v !== undefined) el.innerHTML = v;
+  });
+}
+
+// Close registrations automatically at the deadline: the button stops linking to the form
+const cta = document.getElementById('cta-inscripcio');
+if (Date.now() >= new Date(cta.dataset.tancament).getTime()) {
+  cta.removeAttribute('href');
+  cta.style.pointerEvents = 'none';
+  cta.style.opacity = '.45';
+  cta.setAttribute('data-i18n', 'c.cta.closed');
+  document.getElementById('event-badge').setAttribute('data-i18n', 'f.badge.closed');
+}
+
+// Init with the main site language (localStorage)
+const savedLang = localStorage.getItem('jab-lang') || 'ca';
+setLang(savedLang);
+
+// Poster lightbox (click to enlarge)
+(function () {
+  const trigger = document.getElementById('poster-trigger');
+  const lightbox = document.getElementById('poster-lightbox');
+  const closeBtn = document.getElementById('lb-close');
+  if (!trigger || !lightbox) return;
+  const open = () => { lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden', 'false'); };
+  const close = () => { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); };
+  trigger.addEventListener('click', open);
+  trigger.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  lightbox.addEventListener('click', close);
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+<script src="../../assets/js/swipe-back.js"></script>
+</body>
+</html>
