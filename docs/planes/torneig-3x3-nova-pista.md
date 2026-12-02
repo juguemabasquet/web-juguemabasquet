@@ -58,3 +58,14 @@ Pendent:
 - Cartell: diu "Plazas limitadas" (la web diu sense límit d'equips), porta `[Gimnasio Can Dragó]` entre claudàtors i el QR s'ha de comprovar que porti a la pàgina de l'esdeveniment.
 - Netlify, després del primer desplegament: comprovar que apareix el formulari `inscripcio-3x3-can-drago-2026` i que les notificacions per correu hi arriben (`docs/seguretat-comprovacions-manuals.md`).
 - Provar-ho al navegador (no s'ha pogut fer en local): pàgina, formulari, tancament amb una data passada i targeta de la portada.
+
+### Cartell dels organitzadors (02/12/2026)
+
+Es substitueix el cartell per `Flyer_A5_info.pdf` (retallat a la mida final, sense marques d'impremta). Les dades del cartell manen i s'han passat a la web:
+
+- Nom: **Christmas Fire · Torneig 3x3**. Organitza HOOP Streetball Community amb Eurofitness i l'Ajuntament de Barcelona.
+- Lloc: **Eurofitness Can Dragó**, Barcelona.
+- Horari: **16:00 – 21:00 h**.
+- Inscripció: **5 € per jugador** (el Bizum continua sent provisional).
+- **Màxim 16 equips** (substitueix "sense límit"): per ordre d'inscripció i pagament. El formulari no es tanca sol en arribar a 16; si s'omple abans del 19/12 cal avançar `data-tancament` a les dues pàgines.
+- Premi: pot per a l'equip guanyador.
