@@ -10,8 +10,8 @@ Es basa en el Torneig 3x3 Carmelites 2026:
 | # | Tema | Carmelites (anterior) | Can Dragó (nou) |
 |---|------|-----------------------|-----------------|
 | D1 | Pista | Pista Miqui Forniés · Carrer del Mar 47, Badalona | Complex Esportiu Can Dragó, Barcelona · enllaç de Maps: https://maps.app.goo.gl/LNzmNGzV5Y7c3d4w9 |
-| D2 | Data i terminis | 19/09/2026 10:00 · límit 14/09 · confirmació 17/09 | **19/12/2026, tarda** (hora per concretar) · **límit: 19/12 a les 12:00** · la plaça es confirma per correu un cop rebut el Bizum |
-| D3 | Preu i Bizum | 15 € per jugador · 614 936 429 | **Provisional**: mateixos valors, marcats amb `TODO` per canviar-los quan se sàpiguen |
+| D2 | Data i terminis | 19/09/2026 10:00 · límit 14/09 · confirmació 17/09 | **19/12/2026, 16:00–21:00** · **límit: 19/12 a les 12:00** · l'organització confirma la plaça per correu |
+| D3 | Preu i pagament | 15 € per jugador · Bizum 614 936 429 | **5 € per jugador, en efectiu el dia del torneig** (sense Bizum) |
 | D4 | Format i places | 16 equips · grups · fases Or/Plata | Equips mixtos, **sense límit d'equips**, **un sol guanyador** (format de partits per definir segons els inscrits) |
 | D5 | Premi i cartell | Premis per fases · cartell DINA3 | **Premi: el que es recapti amb les inscripcions** · cartell encara no fet (es posa un espai provisional) |
 | D6 | Control d'inscripcions | Netlify Forms + correu + panell | **Opció B reduïda**: com a Carmelites + tancament automàtic del formulari a la data límit (sense llista pública ni interruptor de places) |
@@ -36,7 +36,7 @@ Com que no hi ha límit de places i el premi depèn de la recaptació, es treuen
 
 Netlify Forms guarda els enviaments però no pot tancar el formulari tot sol (la web és estàtica). Decidit:
 
-- Correu a l'associació per cada inscripció i llista al panell de Netlify (descarregable en CSV), com a Carmelites. El Bizum es comprova a mà.
+- Correu a l'associació per cada inscripció i llista al panell de Netlify (descarregable en CSV), com a Carmelites. El pagament es cobra en efectiu el mateix dia.
 - **Tancament automàtic**: el formulari té la data límit en un atribut (`data-tancament="2026-12-19T12:00:00+01:00"`); un petit script amaga el formulari i mostra "Inscripcions tancades" a partir d'aquell moment. El botó de la pàgina de l'esdeveniment fa el mateix.
 - És un tancament a la web, no al servidor: algú que enviï el formulari a mà després de l'hora encara arribaria al panell. Es pot ignorar o desactivar el formulari a Netlify si cal.
 
@@ -53,7 +53,6 @@ Fet a la branca `feature/3x3-can-drago-2026` (sense commit encara):
 
 Pendent:
 
-- Preu i Bizum definitius (busca `TODO` a les dues pàgines).
 - Hora exacta del torneig (ara posa "Tarda").
 - Cartell: diu "Plazas limitadas" (la web diu sense límit d'equips), porta `[Gimnasio Can Dragó]` entre claudàtors i el QR s'ha de comprovar que porti a la pàgina de l'esdeveniment.
 - Netlify, després del primer desplegament: comprovar que apareix el formulari `inscripcio-3x3-can-drago-2026` i que les notificacions per correu hi arriben (`docs/seguretat-comprovacions-manuals.md`).
@@ -66,6 +65,10 @@ Es substitueix el cartell per `Flyer_A5_info.pdf` (retallat a la mida final, sen
 - Nom: **Christmas Fire · Torneig 3x3**. Organitza HOOP Streetball Community amb Eurofitness i l'Ajuntament de Barcelona.
 - Lloc: **Eurofitness Can Dragó**, Barcelona.
 - Horari: **16:00 – 21:00 h**.
-- Inscripció: **5 € per jugador** (el Bizum continua sent provisional).
+- Inscripció: **5 € per jugador**.
 - **Màxim 16 equips** (substitueix "sense límit"): per ordre d'inscripció i pagament. El formulari no es tanca sol en arribar a 16; si s'omple abans del 19/12 cal avançar `data-tancament` a les dues pàgines.
 - Premi: pot per a l'equip guanyador.
+
+### Pagament (02/12/2026)
+
+**No hi ha Bizum**: es paga en efectiu (5 € per jugador) el dia del torneig, abans del primer partit. El formulari ja no demana pagar en inscriure's; l'organització confirma la plaça per correu, i les places (màxim 16) van per ordre d'inscripció.
