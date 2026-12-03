@@ -12,8 +12,8 @@ Es basa en el Torneig 3x3 Carmelites 2026:
 | D1 | Pista | Pista Miqui Forniés · Carrer del Mar 47, Badalona | Complex Esportiu Can Dragó, Barcelona · enllaç de Maps: https://maps.app.goo.gl/LNzmNGzV5Y7c3d4w9 |
 | D2 | Data i terminis | 19/09/2026 10:00 · límit 14/09 · confirmació 17/09 | **19/12/2026, 16:00–21:00** · **límit: 19/12 a les 12:00** · l'organització confirma la plaça per correu |
 | D3 | Preu i pagament | 15 € per jugador · Bizum 614 936 429 | **5 € per jugador, en efectiu el dia del torneig** (sense Bizum) |
-| D4 | Format i places | 16 equips · grups · fases Or/Plata | Equips mixtos, **sense límit d'equips**, **un sol guanyador** (format de partits per definir segons els inscrits) |
-| D5 | Premi i cartell | Premis per fases · cartell DINA3 | **Premi: el que es recapti amb les inscripcions** · cartell encara no fet (es posa un espai provisional) |
+| D4 | Format i places | 16 equips · grups · fases Or/Plata | Equips mixtos, **màxim 16 equips** (per ordre d'inscripció), **un sol guanyador** |
+| D5 | Premi i cartell | Premis per fases · cartell DINA3 | **Premi: pot per a l'equip guanyador** · cartell dels organitzadors (`Flyer_A5_info.pdf`) |
 | D6 | Control d'inscripcions | Netlify Forms + correu + panell | **Opció B reduïda**: com a Carmelites + tancament automàtic del formulari a la data límit (sense llista pública ni interruptor de places) |
 | D7 | Slug | `events/3x3-carmelites-2026/` | `events/3x3-can-drago-2026/` |
 | D8 | Banner a la portada | Sí | **No** (la portada té el destacat automàtic del pòdcast); només targeta a Activitats |
@@ -42,21 +42,21 @@ Netlify Forms guarda els enviaments però no pot tancar el formulari tot sol (la
 
 Descartat: llista pública d'equips, interruptor de places (no hi ha límit) i automatització amb Google Sheets.
 
-## Estat (02/12/2026)
+## Estat (03/12/2026)
 
-Fet a la branca `feature/3x3-can-drago-2026` (sense commit encara):
+Publicat: PR #33 fusionat a `main` (branca `feature/3x3-can-drago-2026`).
 
 - `events/3x3-can-drago-2026/index.html`: pàgina de l'esdeveniment amb el cartell (ampliable) i el botó d'inscripció, que es desactiva sol a la data límit.
-- Cartell: `assets/events/cartell-3x3-can-drago-desembre.webp` i `.png` (1414 px d'ample, com el de Carmelites), a partir de `Cartel A3 · v2 (foto)@2x.png`.
+- Cartell: `assets/events/cartell-3x3-can-drago-desembre.webp` i `.png` (1414 px d'ample, com el de Carmelites), a partir de `Flyer_A5_info.pdf`.
 - `events/3x3-can-drago-2026/inscripcio.html`: formulari `inscripcio-3x3-can-drago-2026`, que es tanca sol el 19/12 a les 12:00. Qui torna de fer la inscripció (`?inscrit=1`) veu el missatge d'èxit encara que ja hagi passat l'hora.
 - `index.html` + `assets/js/i18n.js`: targeta a Activitats (`act3x3cd.*`) amb el cartell.
 
 Pendent:
 
-- Hora exacta del torneig (ara posa "Tarda").
-- Cartell: diu "Plazas limitadas" (la web diu sense límit d'equips), porta `[Gimnasio Can Dragó]` entre claudàtors i el QR s'ha de comprovar que porti a la pàgina de l'esdeveniment.
-- Netlify, després del primer desplegament: comprovar que apareix el formulari `inscripcio-3x3-can-drago-2026` i que les notificacions per correu hi arriben (`docs/seguretat-comprovacions-manuals.md`).
-- Provar-ho al navegador (no s'ha pogut fer en local): pàgina, formulari, tancament amb una data passada i targeta de la portada.
+- Netlify, després de fusionar: comprovar que apareix el formulari `inscripcio-3x3-can-drago-2026` i que les notificacions per correu hi arriben (`docs/seguretat-comprovacions-manuals.md`).
+- Esborrar del panell de Netlify les inscripcions de prova, si n'hi ha.
+- Si s'arriba a 16 equips abans del 19/12, avançar `data-tancament` a les dues pàgines.
+- Després del torneig: tancament com al PR #21.
 
 ### Cartell dels organitzadors (02/12/2026)
 
