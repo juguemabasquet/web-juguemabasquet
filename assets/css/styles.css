@@ -2383,17 +2383,20 @@
   .c-offwhite .bento-eye { color: #A63E0C; opacity: 1; }
   .c-offwhite .bento-sub { color: #3a3a3a; opacity: 1; }
 
-  /* ── Bento "Pòdcast" 2×2: il·lustració animada (pilota-micròfon amb cascos) + pròxim episodi ── */
+  /* ── Bento "Pòdcast" 2×2: foto (micròfon i pilota) sobre negre difuminat + pròxim episodi ── */
   .bento-podcast { padding: 0; color: #fff; background: #0a0a0a; flex-direction: row; align-items: stretch; gap: 0; }
   .bento-podcast::before {
     content: ''; position: absolute; left: -10%; top: 0; width: 70%; height: 100%;
-    background: radial-gradient(closest-side, rgba(255,106,26,.22), transparent);
+    background: radial-gradient(closest-side, rgba(255,106,26,.28), transparent);
   }
-  .bento-podcast-art {
-    position: relative; z-index: 1; flex: 0 1 52%; min-width: 0;
-    display: flex; align-items: center; justify-content: center; padding: 20px;
+  .bento-podcast-art { position: relative; z-index: 1; flex: 0 1 52%; min-width: 0; overflow: hidden; }
+  /* La foto surt per l'esquerra i per baix i es fon amb el negre per totes les vores */
+  .bento-podcast-photo {
+    position: absolute; left: -8%; bottom: -6%; width: 112%; aspect-ratio: 1000 / 985;
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 45% 50%, #000 55%, transparent 100%);
+            mask-image: radial-gradient(ellipse 75% 75% at 45% 50%, #000 55%, transparent 100%);
   }
-  .bento-podcast-art svg { width: 100%; height: 100%; overflow: visible; }
+  .bento-podcast-photo img { position: relative; width: 100%; height: 100%; display: block; }
   .bento-podcast-body {
     position: relative; z-index: 1; flex: 1 1 48%; min-width: 0;
     display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
@@ -2428,38 +2431,17 @@
   }
   .bento-podcast-join:hover { color: #fff; text-decoration-color: currentColor; }
 
-  /* Animació: els cascos cauen un cop sobre la pilota en carregar; després només queden les ones */
-  .pc-phones-drop { animation: pc-drop 1.5s .35s cubic-bezier(.45,0,.55,1) both; }
-  .pc-ball { transform-box: fill-box; transform-origin: 50% 100%; animation: pc-squash 1.5s .35s ease-out both; }
-  .pc-wave { transform-box: fill-box; transform-origin: center; opacity: 0; animation: pc-wave 3.2s 1.1s ease-out infinite; }
-  .pc-wave-2 { animation-delay: 1.5s; }
-  .bento-podcast:hover .pc-phones-nudge { animation: pc-nudge .7s ease-out; }
-  @keyframes pc-drop {
-    0%   { transform: translateY(-360px); opacity: 0; }
-    12%  { opacity: 1; }
-    45%  { transform: translateY(0); }
-    60%  { transform: translateY(-46px); }
-    74%  { transform: translateY(0); }
-    84%  { transform: translateY(-12px); }
-    92%, 100% { transform: translateY(0); opacity: 1; }
+  /* Ones taronja que surten de darrere la pilota (centre i mida mesurats sobre la foto) */
+  .pc-wave {
+    position: absolute; left: 60%; top: 44%; width: 74%; aspect-ratio: 1; translate: -50% -50%;
+    border: 2px solid rgba(255,106,26,.7); border-radius: 50%;
+    opacity: 0; animation: pc-wave 3.2s .4s ease-out infinite;
   }
-  @keyframes pc-squash {
-    0%, 43% { transform: scale(1, 1); }
-    47% { transform: scale(1.05, .93); }
-    54%, 72% { transform: scale(1, 1); }
-    76% { transform: scale(1.02, .97); }
-    82%, 100% { transform: scale(1, 1); }
-  }
+  .pc-wave-2 { animation-delay: 2s; }
   @keyframes pc-wave {
-    0% { transform: scale(.85); opacity: 0; }
-    12% { opacity: .55; }
-    70%, 100% { transform: scale(1.45); opacity: 0; }
-  }
-  @keyframes pc-nudge {
-    0%, 100% { transform: translateY(0); }
-    35% { transform: translateY(-16px); }
-    65% { transform: translateY(0); }
-    80% { transform: translateY(-4px); }
+    0% { transform: scale(.95); opacity: 0; }
+    12% { opacity: .6; }
+    70%, 100% { transform: scale(1.4); opacity: 0; }
   }
 
   /* ── Bento "Activitats" 1×1: només text (pròxima / última activitat) ── */
@@ -2553,7 +2535,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .bento-mirilla { animation: none; left: 50%; top: 50%; }
-    .pc-phones-drop, .pc-ball, .bento-podcast:hover .pc-phones-nudge { animation: none; }
     .pc-wave { display: none; }
   }
   @media (max-width: 1100px) {
@@ -2566,7 +2547,8 @@
     /* Reset placements — fluix 2 columnes en l'ordre del DOM (Pòdcast, Activitats, Mapa, Qui som…) */
     .bento-grid > * { grid-area: auto; }
     .bento-podcast { grid-column: 1 / -1; min-height: 340px; }
-    .bento-podcast-art svg { max-height: 380px; }
+    /* Targeta ampla i baixa: la foto s'ajusta a l'alçada perquè es vegin el micro i la pilota */
+    .bento-podcast-photo { left: 4%; bottom: -4%; width: auto; height: 108%; }
     .bento-card { min-height: 150px; }
     html[lang="ca"] .bento-card [data-i18n$=".title"] { font-size: clamp(18px, 4vw, 30px) !important; }
     html[lang="es"] .bento-card [data-i18n$=".title"] { font-size: clamp(16px, 3.5vw, 27px) !important; }
@@ -2581,7 +2563,12 @@
     .bento-mapa-body { padding: 16px; }
     /* Pòdcast apilat: il·lustració a dalt, text a sota */
     .bento-podcast { flex-direction: column; min-height: 0; }
-    .bento-podcast-art { flex: none; height: 260px; padding: 18px 18px 0; }
+    .bento-podcast-art { flex: none; height: 260px; }
+    .bento-podcast-photo {
+      left: 50%; bottom: 0; height: 100%; translate: -50% 0;
+      -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 60%, transparent 100%);
+              mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 60%, transparent 100%);
+    }
     .bento-podcast-body { padding: 14px 20px 22px; gap: 16px; }
     .bento-podcast-name { font-size: clamp(24px, 7vw, 30px); }
   }

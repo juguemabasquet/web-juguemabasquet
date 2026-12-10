@@ -142,48 +142,11 @@
          Aquest marcatge estàtic és el fallback sense JS. -->
     <div class="bento-card bento-podcast" id="bento-podcast" role="button" tabindex="0" onclick="showSection('podcast')">
       <div class="bento-podcast-art">
-        <svg viewBox="0 0 400 460" aria-hidden="true" focusable="false">
-          <defs>
-            <clipPath id="pc-ball-clip"><circle cx="200" cy="200" r="110"/></clipPath>
-            <linearGradient id="pc-metal" x1="0" x2="1">
-              <stop offset="0" stop-color="#8E877C"/><stop offset=".45" stop-color="#E2DCD0"/><stop offset="1" stop-color="#8E877C"/>
-            </linearGradient>
-          </defs>
-          <!-- ones -->
-          <circle class="pc-wave" cx="200" cy="200" r="128" fill="none" stroke="#FF6A1A" stroke-width="5"/>
-          <circle class="pc-wave pc-wave-2" cx="200" cy="200" r="128" fill="none" stroke="#FF6A1A" stroke-width="3"/>
-          <!-- peu del micròfon -->
-          <ellipse cx="200" cy="436" rx="92" ry="17" fill="#26231F"/>
-          <ellipse cx="200" cy="430" rx="92" ry="17" fill="#3A3631"/>
-          <rect x="191" y="318" width="18" height="114" rx="6" fill="url(#pc-metal)"/>
-          <rect x="181" y="304" width="38" height="22" rx="7" fill="#8E877C"/>
-          <path d="M124 236 C124 336, 276 336, 276 236" fill="none" stroke="url(#pc-metal)" stroke-width="11" stroke-linecap="round"/>
-          <circle cx="124" cy="236" r="10" fill="#8E877C"/>
-          <circle cx="276" cy="236" r="10" fill="#8E877C"/>
-          <!-- pilota = cap del micròfon -->
-          <g class="pc-ball">
-            <circle cx="200" cy="200" r="110" fill="#FF6A1A"/>
-            <g clip-path="url(#pc-ball-clip)" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round">
-              <line x1="200" y1="88" x2="200" y2="312"/>
-              <line x1="88" y1="200" x2="312" y2="200"/>
-              <path d="M124 118 C168 160, 168 240, 124 282"/>
-              <path d="M276 118 C232 160, 232 240, 276 282"/>
-            </g>
-            <circle cx="200" cy="200" r="110" fill="none" stroke="#1A1A1A" stroke-width="4"/>
-            <ellipse cx="160" cy="146" rx="32" ry="15" fill="#fff" fill-opacity=".18" transform="rotate(-35 160 146)"/>
-          </g>
-          <!-- cascos -->
-          <g class="pc-phones-drop"><g class="pc-phones-nudge">
-            <path d="M84 222 C84 46, 316 46, 316 222" fill="none" stroke="#F4EDE1" stroke-width="22" stroke-linecap="round"/>
-            <path d="M84 222 C84 46, 316 46, 316 222" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
-            <rect x="54" y="190" width="50" height="104" rx="25" fill="#F4EDE1"/>
-            <rect x="296" y="190" width="50" height="104" rx="25" fill="#F4EDE1"/>
-            <rect x="95" y="202" width="20" height="80" rx="10" fill="#2B2825"/>
-            <rect x="285" y="202" width="20" height="80" rx="10" fill="#2B2825"/>
-            <rect x="66" y="218" width="8" height="48" rx="4" fill="#FF6A1A"/>
-            <rect x="326" y="218" width="8" height="48" rx="4" fill="#FF6A1A"/>
-          </g></g>
-        </svg>
+        <div class="bento-podcast-photo">
+          <span class="pc-wave" aria-hidden="true"></span>
+          <span class="pc-wave pc-wave-2" aria-hidden="true"></span>
+          <img src="assets/podcast/micro-pilota.webp" width="1000" height="985" alt="" decoding="async" fetchpriority="high">
+        </div>
       </div>
       <div class="bento-podcast-body">
         <div>

@@ -98,8 +98,15 @@ Fet:
 - Canvi respecte al pla: la capçalera de la secció no porta la il·lustració, per no duplicar l'SVG.
 - A la mateixa branca: activitat de Nadal amb l'AAVV Canyadó (20/12, modal `nadal-modal`, cartell `assets/events/cartell-activitat-nadal-canyado-2026.jpg`).
 
+### Foto en lloc del dibuix (10/12/2026, branca `feature/podcast-foto-bento`)
+
+- La targeta del pòdcast fa servir una foto (micròfon i pilota, composició feta a Canva) en lloc de l'SVG: `assets/podcast/micro-pilota.webp`, 1000 px, 122 KB, amb el micro opac i la pilota al 33 %. Es van descartar dues versions: una perquè la pilota duia la marca d'aigua d'Unsplash+ (imatge de pagament) i una altra perquè el micro era semitransparent.
+- La foto surt per l'esquerra i per baix i es fon amb el negre amb una `mask-image` radial. A ≤1100 px s'ajusta a l'alçada i a ≤600 px va centrada a dalt.
+- Es mantenen dues ones taronja (CSS, sense SVG) que surten de darrere la pilota; amb `prefers-reduced-motion` no es mostren.
+- La imatge és decorativa (`alt=""`): el text de la targeta ja diu què és.
+- L'SVG animat dels cascos queda a l'historial (commit `9e29d02`) per si s'hi vol tornar.
+
 ## Pendent
 
 - Provar el formulari en un deploy preview de Netlify i comprovar que arriba al panell de Forms (cal activar-ne les notificacions per correu).
-- Explorar una imatge real (foto) en lloc del dibuix a la targeta del pòdcast.
 - En tancar l'ep. 3 (17/12): crònica com les anteriors, i l'item passa a «Celebrada» al timeline de `#podcast`.
