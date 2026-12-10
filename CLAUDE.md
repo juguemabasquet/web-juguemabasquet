@@ -17,6 +17,7 @@ No llegeixis tots els documents. Busca el tema al mapa de sota i obre només el 
 | Torneig 3x3 Carmelites 2026 (obertura i tancament) | PR #12 i PR #21 (commit `0902a6e`); `FUTURES_FEATURES.md` § 3 |
 | Torneig 3x3 Can Dragó (desembre 2026) | `docs/planes/torneig-3x3-nova-pista.md` |
 | Tancar un esdeveniment (galeria + crònica) | `docs/planes/cronica-podcast-ep1.md`; `FUTURES_FEATURES.md` § 3 |
+| Pòdcast «Juguem al Temps»: crònica de l'ep. 2 (Rebeca Cotano) | `docs/planes/cronica-podcast-ep2.md` |
 | Portada (bento, destacat automàtic) | `docs/planes/evolucion-portada-bento.md` |
 | Mapa i inventari de pistes | `docs/planes/inventari-pistes.md`; dades a `assets/data/pistes.json` i `pistes-pendents.json` |
 | Entrevistes (pàgina nova) | `entrevistes/_template.html` |
