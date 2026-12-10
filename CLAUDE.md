@@ -19,6 +19,7 @@ No llegeixis tots els documents. Busca el tema al mapa de sota i obre només el 
 | Tancar un esdeveniment (galeria + crònica) | `docs/planes/cronica-podcast-ep1.md`; `FUTURES_FEATURES.md` § 3 |
 | Pòdcast «Juguem al Temps»: crònica de l'ep. 2 (Rebeca Cotano) | `docs/planes/cronica-podcast-ep2.md` |
 | Portada (bento, destacat automàtic) | `docs/planes/evolucion-portada-bento.md` |
+| Pòdcast: secció `#podcast`, timeline d'episodis, formulari «Vols participar?» i targeta 2×2 del bento | `docs/planes/seccio-podcast.md`; un episodi nou va al timeline de `#podcast`, no al d'Activitats |
 | Mapa i inventari de pistes | `docs/planes/inventari-pistes.md`; dades a `assets/data/pistes.json` i `pistes-pendents.json` |
 | Entrevistes (pàgina nova) | `entrevistes/_template.html` |
 | Traduccions CA/EN/ES | `assets/js/i18n.js` (portada); les pàgines d'esdeveniment porten les seves claus dins el mateix HTML |
