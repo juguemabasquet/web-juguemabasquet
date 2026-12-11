@@ -1,6 +1,9 @@
-// Targeta gran del bento d'inici: mostra l'activitat celebrada fa ≤ DIES_CELEBRADA dies,
-// si n'hi ha; si no, la pròxima del timeline (#activitats .acts-item, ordenades per
-// data-date); i si no n'hi ha cap de futura, l'última celebrada. El timeline és l'única font: només cal mantenir data-date i data-status.
+// Targetes automàtiques del bento d'inici:
+// - Activitats (1×1): tria del timeline de #activitats.
+// - Pòdcast (2×2): tria del timeline de #podcast.
+// Per a cada timeline: l'element celebrat fa ≤ DIES_CELEBRADA dies, si n'hi ha; si no, el pròxim
+// (ordenats per data-date); i si no n'hi ha cap de futur, l'últim celebrat. Els timelines són
+// l'única font: només cal mantenir data-date i data-status.
 // Per provar-ho amb una altra data: index.html?avui=2026-12-18
 (function () {
   function avui() {
@@ -20,8 +23,8 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
-  function triaActivitat() {
-    var items = Array.prototype.slice.call(document.querySelectorAll('#activitats .acts-item[data-date]'));
+  function tria(selector) {
+    var items = Array.prototype.slice.call(document.querySelectorAll(selector + ' .acts-item[data-date]'));
     if (!items.length) return null;
     var hoy = avui();
     var passades = items.filter(function (el) { return el.dataset.date < hoy; })
@@ -35,10 +38,16 @@
     return passades.length ? { item: passades[0], estat: 'ultima' } : null;
   }
 
-  var BADGES = {
+  var BADGES_ACTIVITATS = {
     proxima: { status: 'soon', key: 'act.badge.propera', text: 'Pròxima' },
     celebrada: { status: 'done', key: 'act.badge.celebrada', text: 'Celebrada' },
     ultima: { status: 'done', key: 'bento.destacat.ultima', text: 'Última activitat' }
+  };
+  // Al pòdcast, un episodi ja celebrat és sempre «l'últim episodi»
+  var BADGES_PODCAST = {
+    proxima: { status: 'soon', key: 'bento.podcast.proxim', text: 'Pròxim episodi' },
+    celebrada: { status: 'done', key: 'bento.podcast.ultim', text: 'Últim episodi' },
+    ultima: { status: 'done', key: 'bento.podcast.ultim', text: 'Últim episodi' }
   };
 
   function copiaText(desti, origen) {
@@ -48,45 +57,50 @@
     desti.innerHTML = origen.innerHTML;
   }
 
-  function omple() {
-    var card = document.getElementById('bento-destacat');
-    var tria = triaActivitat();
-    if (!card || !tria) return;
-    var item = tria.item;
-    var origen = item.querySelector('.acts-card');
-    var img = item.querySelector('.acts-thumb img');
-
-    if (img) {
-      card.querySelector('.bento-destacat-bg').src = img.src;
-      var poster = card.querySelector('.bento-destacat-poster img');
-      poster.src = img.src;
-      poster.alt = img.alt;
-    }
-    copiaText(card.querySelector('.bento-destacat-meta'), item.querySelector('.acts-date'));
-    copiaText(card.querySelector('.bento-destacat-title'), item.querySelector('.acts-title'));
-    copiaText(card.querySelector('.bento-destacat-cta'), item.querySelector('.acts-more'));
-
-    var badge = card.querySelector('.bento-destacat-badge');
-    var b = BADGES[tria.estat];
-    badge.dataset.status = b.status;
-    badge.setAttribute('data-i18n', b.key);
-    badge.textContent = b.text;
-
-    // La targeta fa el mateix que la del timeline: obrir el modal o anar a la pàgina de crònica
-    card.onclick = function () {
-      if (origen.tagName === 'A') window.location.href = origen.getAttribute('href');
-      else origen.click();
-    };
+  function posaBadge(el, b) {
+    if (!el) return;
+    el.dataset.status = b.status;
+    el.setAttribute('data-i18n', b.key);
+    el.textContent = b.text;
   }
 
+  function ompleActivitats() {
+    var card = document.getElementById('bento-activitats');
+    var t = tria('#activitats');
+    if (!card || !t) return;
+    posaBadge(card.querySelector('.bento-act-badge'), BADGES_ACTIVITATS[t.estat]);
+    copiaText(card.querySelector('.bento-act-title'), t.item.querySelector('.acts-title'));
+    copiaText(card.querySelector('.bento-act-meta'), t.item.querySelector('.acts-date'));
+  }
+
+  function omplePodcast() {
+    var card = document.getElementById('bento-podcast');
+    var t = tria('#podcast');
+    if (!card || !t) return;
+    posaBadge(card.querySelector('.bento-podcast-label'), BADGES_PODCAST[t.estat]);
+    copiaText(card.querySelector('.bento-podcast-meta'), t.item.querySelector('.acts-date'));
+    copiaText(card.querySelector('.bento-podcast-ep'), t.item.querySelector('.acts-title'));
+  }
+
+  // Obre la secció del pòdcast i baixa fins al formulari «Vols participar?»
+  window.obrePodcastParticipa = function () {
+    showSection('podcast');
+    setTimeout(function () {
+      var form = document.getElementById('podcast-participa');
+      if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
-    omple();
-    var card = document.getElementById('bento-destacat');
-    if (card) {
+    ompleActivitats();
+    omplePodcast();
+    ['bento-activitats', 'bento-podcast'].forEach(function (id) {
+      var card = document.getElementById(id);
+      if (!card) return;
       card.addEventListener('keydown', function (e) {
         if (e.target !== card) return;
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
       });
-    }
+    });
   });
 })();

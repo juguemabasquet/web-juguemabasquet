@@ -82,6 +82,7 @@
   <ul>
     <li><a class="nav-link" href="#qui-som" data-i18n="nav.quisom">Qui Som</a></li>
     <li><a class="nav-link" href="#activitats" data-i18n="nav.projectes">Activitats</a></li>
+    <li><a class="nav-link" href="#podcast" data-i18n="nav.podcast">Pòdcast</a></li>
     <li><a class="nav-link" href="#mapa" data-i18n="nav.mapa.pistes">Mapa de Pistes</a></li>
     <li><a class="nav-link" href="#entrevistes" data-i18n="nav.entrevistes">Entrevistes</a></li>
     <li><a class="nav-link" href="#arxiu-historic" data-i18n="nav.arxiu">Arxiu Històric</a></li>
@@ -105,6 +106,7 @@
   <ul>
     <li><a class="mobile-link" href="#qui-som" data-i18n="nav.quisom">Qui Som</a></li>
     <li><a class="mobile-link" href="#activitats" data-i18n="nav.projectes">Activitats</a></li>
+    <li><a class="mobile-link" href="#podcast" data-i18n="nav.podcast">Pòdcast</a></li>
     <li><a class="mobile-link" href="#mapa" data-i18n="nav.mapa.pistes">Mapa de Pistes</a></li>
     <li><a class="mobile-link" href="#entrevistes" data-i18n="nav.entrevistes">Entrevistes</a></li>
     <li><a class="mobile-link" href="#arxiu-historic" data-i18n="nav.arxiu">Arxiu Històric</a></li>
@@ -134,34 +136,46 @@
   </div>
   <div class="bento-grid">
 
-    <!-- 1: QUI SOM -->
-    <div class="bento-card c-offwhite" onclick="showSection('qui-som')">
-      <div>
-        <div class="bento-eye" data-i18n="bento.quisom.eye">Associació</div>
-        <div class="bento-title" data-i18n="bento.quisom.title">Qui Som</div>
-      </div>
-      <div class="bento-sub" data-i18n="bento.quisom.sub">+40 pistes analitzades · Coneix-nos →</div>
-    </div>
+    <!-- L'ordre del DOM és l'ordre en mòbil; a escriptori cada targeta es col·loca per classe (styles.css, «Placements bento») -->
 
-    <!-- 2: DESTACAT — el contingut el tria assets/js/bento-destacat.js a partir del timeline d'Activitats
-         (pròxima activitat per data-date, o l'última celebrada). Aquest marcatge estàtic és el fallback sense JS. -->
-    <div class="bento-card bento-destacat" id="bento-destacat" role="button" tabindex="0" onclick="openActModal('podcast3-modal-overlay')">
-      <img class="bento-destacat-bg" src="assets/events/cartell-podcast-juguem-al-temps-ep3-miquel-fornies.jpg" alt="" aria-hidden="true"/>
-      <div class="bento-destacat-poster"><img src="assets/events/cartell-podcast-juguem-al-temps-ep3-miquel-fornies.jpg" alt="Pòdcast Temps de Bàsquet · Juguem al Temps · Episodi 3 amb Miquel Àngel Forniés"/></div>
-      <div class="bento-destacat-body">
+    <!-- PÒDCAST 2×2 — el pròxim (o l'últim) episodi el tria assets/js/bento-destacat.js a partir del timeline de #podcast.
+         Aquest marcatge estàtic és el fallback sense JS. -->
+    <div class="bento-card bento-podcast" id="bento-podcast" role="button" tabindex="0" onclick="showSection('podcast')">
+      <div class="bento-podcast-art">
+        <div class="bento-podcast-photo">
+          <span class="pc-wave" aria-hidden="true"></span>
+          <span class="pc-wave pc-wave-2" aria-hidden="true"></span>
+          <img src="assets/podcast/micro-pilota.webp" width="1000" height="985" alt="" decoding="async" fetchpriority="high">
+        </div>
+      </div>
+      <div class="bento-podcast-body">
         <div>
-          <span class="bento-destacat-badge" data-status="soon" data-i18n="act.badge.propera">Pròxima</span>
-          <div class="bento-destacat-meta" data-i18n="act.podcast3.meta">17 Desembre 2026 · 20:30–21:30 h · Temps Mort</div>
-          <h2 class="bento-destacat-title" data-i18n="act.podcast3.h4">Pòdcast «Juguem al Temps» · Episodi 3 amb Miquel Àngel Forniés</h2>
+          <div class="bento-eye" data-i18n="bento.podcast.eye">Pòdcast</div>
+          <h2 class="bento-podcast-name">Juguem al Temps</h2>
+          <div class="bento-podcast-next">
+            <span class="bento-podcast-label" data-status="soon" data-i18n="bento.podcast.proxim">Pròxim episodi</span>
+            <div class="bento-podcast-meta" data-i18n="act.podcast3.meta">17 Desembre 2026 · 20:30–21:30 h · Temps Mort</div>
+            <div class="bento-podcast-ep" data-i18n="act.podcast3.h4">Episodi 3 amb Miquel Àngel Forniés</div>
+          </div>
         </div>
-        <div class="bento-destacat-foot">
-          <span class="bento-destacat-cta" data-i18n="act.veuremes">Veure més →</span>
-          <a class="bento-destacat-all" href="#activitats" onclick="event.preventDefault();event.stopPropagation();showSection('activitats')" data-i18n="bento.destacat.totes">Totes les activitats →</a>
+        <div class="bento-podcast-foot">
+          <span class="bento-podcast-cta" data-i18n="bento.podcast.veure">Veure episodis →</span>
+          <a class="bento-podcast-join" href="#podcast-participa" onclick="event.preventDefault();event.stopPropagation();obrePodcastParticipa()" data-i18n="bento.podcast.participa">Vols participar? →</a>
         </div>
       </div>
     </div>
 
-    <!-- 3: MAPA DE PISTES -->
+    <!-- ACTIVITATS 1×1 — la pròxima (o l'última) activitat la tria assets/js/bento-destacat.js a partir del timeline de #activitats -->
+    <div class="bento-card bento-activitats c-red" id="bento-activitats" role="button" tabindex="0" onclick="showSection('activitats')">
+      <div>
+        <div class="bento-eye" data-i18n="bento.activitats.eye">Activitats</div>
+        <span class="bento-act-badge" data-status="soon" data-i18n="act.badge.propera">Pròxima</span>
+        <div class="bento-act-title" data-i18n="act3x3cd.h4">Christmas Fire · Torneig 3x3 a Can Dragó</div>
+      </div>
+      <div class="bento-act-meta" data-i18n="act3x3cd.meta">19 Desembre 2026 · 16:00–21:00 h · Eurofitness Can Dragó (Barcelona)</div>
+    </div>
+
+    <!-- MAPA DE PISTES -->
     <div class="bento-card bento-mapa-bg" onclick="showSection('mapa')">
       <img class="bento-mapa-img" src="assets/mapa/badalona-mapa.webp" alt="Mapa de Badalona"/>
       <div class="bento-mapa-scrim"></div>
@@ -182,8 +196,17 @@
       </div>
     </div>
 
-    <!-- 4: ENTREVISTES -->
-    <div class="bento-card c-gold" onclick="showSection('entrevistes')">
+    <!-- QUI SOM -->
+    <div class="bento-card bento-quisom c-offwhite" onclick="showSection('qui-som')">
+      <div>
+        <div class="bento-eye" data-i18n="bento.quisom.eye">Associació</div>
+        <div class="bento-title" data-i18n="bento.quisom.title">Qui Som</div>
+      </div>
+      <div class="bento-sub" data-i18n="bento.quisom.sub">+40 pistes analitzades · Coneix-nos →</div>
+    </div>
+
+    <!-- ENTREVISTES -->
+    <div class="bento-card bento-entrevistes c-gold" onclick="showSection('entrevistes')">
       <div>
         <div class="bento-eye" data-i18n="bento.entrevistes.eye">Entrevistes</div>
         <div class="bento-title" data-i18n="bento.entrevistes.title">Entrevistes</div>
@@ -191,8 +214,8 @@
       <div class="bento-sub" data-i18n="bento.entrevistes.sub">Veus del bàsquet →</div>
     </div>
 
-    <!-- 5: ARXIU HISTÒRIC -->
-    <a class="bento-card c-green" href="#arxiu-historic" onclick="event.preventDefault();showSection('arxiu-historic')">
+    <!-- ARXIU HISTÒRIC -->
+    <a class="bento-card bento-arxiu c-green" href="#arxiu-historic" onclick="event.preventDefault();showSection('arxiu-historic')">
       <div>
         <div class="bento-eye" data-i18n="bento.arxiu.eye">Arxiu Històric</div>
         <div class="bento-title" data-i18n="bento.arxiu.title">Memòria<br>del Bàsquet<br>a Badalona</div>
@@ -200,8 +223,8 @@
       <div class="bento-sub" data-i18n="bento.arxiu.sub">Fotos · Actes · Documents →</div>
     </a>
 
-    <!-- 6: ENTITATS AMIGUES -->
-    <div class="bento-card c-offwhite" onclick="showSection('entitats-amigues')">
+    <!-- ENTITATS AMIGUES -->
+    <div class="bento-card bento-entitats c-offwhite" onclick="showSection('entitats-amigues')">
       <div>
         <div class="bento-eye" data-i18n="bento.entitats.eye">Entitats Amigues</div>
         <div class="bento-title" data-i18n="bento.entitats.title">Del<br>Bàsquet</div>
@@ -209,8 +232,8 @@
       <div class="bento-sub" data-i18n="bento.entitats.sub">Fed. Catalana · Estudiantes →</div>
     </div>
 
-    <!-- 7: COL·LABORADORS -->
-    <div class="bento-card c-black" onclick="showSection('colaboradors')">
+    <!-- COL·LABORADORS -->
+    <div class="bento-card bento-colabs c-teal" onclick="showSection('colaboradors')">
       <div>
         <div class="bento-eye" data-i18n="bento.colabs.eye">Col·laboradors</div>
         <div class="bento-title" data-i18n="bento.colabs.title">Qui ens<br>dóna suport</div>
@@ -218,8 +241,8 @@
       <div class="bento-sub"><span class="bento-colabs-num">19</span> <span data-i18n="bento.colabs.sub">col·laboradors →</span></div>
     </div>
 
-    <!-- 8: XARXES SOCIALS -->
-    <div class="bento-card c-magenta" onclick="showSection('xarxes')">
+    <!-- XARXES SOCIALS -->
+    <div class="bento-card bento-xarxes c-magenta" onclick="showSection('xarxes')">
       <div>
         <div class="bento-eye" data-i18n="bento.xarxes.eye">Xarxes Socials</div>
         <div class="bento-title" data-i18n="bento.xarxes.title">Instagram<br>+ Google</div>
@@ -419,28 +442,6 @@
     <!-- ACTIVITATS · Timeline (ordenat: en curs/pròximes primer, després celebrades) -->
     <div class="acts-timeline">
 
-      <!-- Pròxima · Pòdcast «Juguem al Temps» · Episodi 3 -->
-      <article class="acts-item" data-status="soon" data-date="2026-12-17">
-        <div class="acts-card" role="button" tabindex="0" onclick="openActModal('podcast3-modal-overlay')">
-          <div class="acts-thumb acts-thumb-top"><img src="assets/events/cartell-podcast-juguem-al-temps-ep3-miquel-fornies.jpg" alt="Pòdcast Temps de Bàsquet · Juguem al Temps · Episodi 3 amb Miquel Àngel Forniés"/></div>
-          <div class="acts-body">
-            <div class="acts-top">
-              <span class="acts-badge" data-i18n="act.badge.propera">Pròxima</span>
-              <span class="acts-date" data-i18n="act.podcast3.meta">17 Desembre 2026 · 20:30–21:30 h · Temps Mort</span>
-            </div>
-            <h3 class="acts-title" data-i18n="act.podcast3.h4">Pòdcast «Juguem al Temps» · Episodi 3 amb Miquel Àngel Forniés</h3>
-            <p class="acts-lead" data-i18n="act.podcast3.p">Tercer episodi del pòdcast «Juguem al Temps», gravat en directe al Temps Mort, amb Miquel Àngel Forniés com a convidat.</p>
-            <div class="acts-foot">
-              <div class="acts-tags">
-                <span class="acts-tag" data-i18n="tag.podcast">Pòdcast</span>
-                <span class="acts-tag" data-i18n="tag.comunitat">Comunitat</span>
-              </div>
-              <span class="acts-more" data-i18n="act.veuremes">Veure més →</span>
-            </div>
-          </div>
-        </div>
-      </article>
-
       <!-- Pròxima · Torneig 3x3 Can Dragó (inscripcions obertes fins al 19/12 a les 12:00) -->
       <article class="acts-item" data-status="soon" data-date="2026-12-19">
         <a class="acts-card" href="events/3x3-can-drago-2026/">
@@ -464,48 +465,26 @@
         </a>
       </article>
 
-      <!-- Celebrada · Pòdcast «Juguem al Temps» · Episodi 2 (enllaça a la pàgina) -->
-      <article class="acts-item" data-status="done" data-date="2026-11-26">
-        <a class="acts-card" href="events/podcast-juguem-al-temps-ep2-2026/">
-          <div class="acts-thumb acts-thumb-top"><img src="assets/events/cartell-podcast-juguem-al-temps-ep2-rebeca-cotano.jpg" alt="Pòdcast Temps de Bàsquet · Juguem al Temps · Episodi 2 amb Rebeca Cotano"/></div>
+      <!-- Pròxima · Activitat de Nadal amb l'AAVV Canyadó (canalla de 6 a 12 anys) -->
+      <article class="acts-item" data-status="soon" data-date="2026-12-20">
+        <div class="acts-card" role="button" tabindex="0" onclick="openActModal('nadal-modal-overlay')">
+          <div class="acts-thumb acts-thumb-top"><img src="assets/events/cartell-activitat-nadal-canyado-2026.jpg" alt="Cartell Activitat de Nadal · Juguem a Bàsquet i AAVV Canyadó · 20 de desembre"/></div>
           <div class="acts-body">
             <div class="acts-top">
-              <span class="acts-badge" data-i18n="act.badge.celebrada">Celebrada</span>
-              <span class="acts-date" data-i18n="act.podcast2.meta">26 Novembre 2026 · 20:30–21:30 h · Temps Mort</span>
+              <span class="acts-badge" data-i18n="act.badge.propera">Pròxima</span>
+              <span class="acts-date" data-i18n="act.nadal.meta">20 Desembre 2026 · A partir de les 11:00 h · Barri de Canyadó</span>
             </div>
-            <h3 class="acts-title" data-i18n="act.podcast2.h4">Pòdcast «Juguem al Temps» · Episodi 2 amb Rebeca Cotano</h3>
-            <p class="acts-lead" data-i18n="act.podcast2.p">Segon episodi del pòdcast «Juguem al Temps», gravat en directe al Temps Mort, amb Rebeca Cotano, capitana de l'equip femení de la Penya, com a convidada.</p>
+            <h3 class="acts-title" data-i18n="act.nadal.h4">Activitat de Nadal amb l'AAVV Canyadó</h3>
+            <p class="acts-lead" data-i18n="act.nadal.p">Matí de bàsquet nadalenc per a la canalla d'entre 6 i 12 anys al barri de Canyadó, organitzat amb l'AAVV Canyadó.</p>
             <div class="acts-foot">
               <div class="acts-tags">
-                <span class="acts-tag" data-i18n="tag.podcast">Pòdcast</span>
-                <span class="acts-tag" data-i18n="tag.comunitat">Comunitat</span>
+                <span class="acts-tag" data-i18n="tag.infantil">Infantil</span>
+                <span class="acts-tag" data-i18n="tag.barri">Barri</span>
               </div>
-              <span class="acts-more" data-i18n="act.escoltaepisodi">Escolta l'episodi →</span>
+              <span class="acts-more" data-i18n="act.veuremes">Veure més →</span>
             </div>
           </div>
-        </a>
-      </article>
-
-      <!-- Celebrada · Pòdcast «Juguem al Temps» · Episodi 1 (enllaça a la pàgina) -->
-      <article class="acts-item" data-status="done" data-date="2026-11-12">
-        <a class="acts-card" href="events/podcast-juguem-al-temps-ep1-2026/">
-          <div class="acts-thumb acts-thumb-top"><img src="assets/events/cartell-podcast-juguem-al-temps-ep1-jose-hita.jpg" alt="Pòdcast Temps de Bàsquet · Juguem al Temps · Episodi 1 amb Jose Hita"/></div>
-          <div class="acts-body">
-            <div class="acts-top">
-              <span class="acts-badge" data-i18n="act.badge.celebrada">Celebrada</span>
-              <span class="acts-date" data-i18n="act.podcast1.meta">12 Novembre 2026 · 20:30–21:30 h · Temps Mort</span>
-            </div>
-            <h3 class="acts-title" data-i18n="act.podcast1.h4">Pòdcast «Juguem al Temps» · Episodi 1 amb Jose Hita</h3>
-            <p class="acts-lead" data-i18n="act.podcast1.p">Primer episodi del pòdcast «Juguem al Temps», gravat en directe al Temps Mort, amb Jose Hita com a convidat.</p>
-            <div class="acts-foot">
-              <div class="acts-tags">
-                <span class="acts-tag" data-i18n="tag.podcast">Pòdcast</span>
-                <span class="acts-tag" data-i18n="tag.comunitat">Comunitat</span>
-              </div>
-              <span class="acts-more" data-i18n="act.escoltaepisodi">Escolta l'episodi →</span>
-            </div>
-          </div>
-        </a>
+        </div>
       </article>
 
       <!-- Celebrada · Halloween & Castanyada · Plaça de Mateu Rotger (més recent · enllaça a la pàgina) -->
@@ -645,6 +624,135 @@
         </div>
       </article>
 
+    </div>
+
+  </div>
+</section>
+
+<!-- PÒDCAST «JUGUEM AL TEMPS» -->
+<section class="activitats podcast-section" id="podcast">
+  <div class="container">
+    <span class="eyebrow" data-i18n="podcast.eyebrow">Pòdcast</span>
+    <h2 class="section-title">
+      <span class="display-solid" data-i18n="podcast.h2a">Juguem al</span>
+      <span class="ball-title ball-orange" data-i18n="podcast.h2b">Temps</span>
+    </h2>
+    <p class="section-intro" data-i18n="podcast.intro">
+      Converses amb gent del bàsquet de Badalona, gravades en directe i amb públic al Temps Mort.
+      Cada episodi, un convidat i les seves històries de pista.
+    </p>
+
+    <!-- PÒDCAST · Timeline d'episodis (pròxims primer, després celebrats). Un cop celebrat, l'episodi
+         enllaça a la seva crònica a events/podcast-juguem-al-temps-epN-2026/ -->
+    <div class="acts-timeline">
+
+      <!-- Pròxima · Episodi 3 -->
+      <article class="acts-item" data-status="soon" data-date="2026-12-17">
+        <div class="acts-card" role="button" tabindex="0" onclick="openActModal('podcast3-modal-overlay')">
+          <div class="acts-thumb acts-thumb-top"><img src="assets/events/cartell-podcast-juguem-al-temps-ep3-miquel-fornies.jpg" alt="Pòdcast Temps de Bàsquet · Juguem al Temps · Episodi 3 amb Miquel Àngel Forniés"/></div>
+          <div class="acts-body">
+            <div class="acts-top">
+              <span class="acts-badge" data-i18n="act.badge.propera">Pròxima</span>
+              <span class="acts-date" data-i18n="act.podcast3.meta">17 Desembre 2026 · 20:30–21:30 h · Temps Mort</span>
+            </div>
+            <h3 class="acts-title" data-i18n="act.podcast3.h4">Episodi 3 amb Miquel Àngel Forniés</h3>
+            <p class="acts-lead" data-i18n="act.podcast3.p">Tercer episodi del pòdcast «Juguem al Temps», gravat en directe al Temps Mort, amb Miquel Àngel Forniés com a convidat.</p>
+            <div class="acts-foot">
+              <div class="acts-tags">
+                <span class="acts-tag" data-i18n="tag.podcast">Pòdcast</span>
+                <span class="acts-tag" data-i18n="tag.comunitat">Comunitat</span>
+              </div>
+              <span class="acts-more" data-i18n="act.veuremes">Veure més →</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Celebrada · Episodi 2 (enllaça a la pàgina) -->
+      <article class="acts-item" data-status="done" data-date="2026-11-26">
+        <a class="acts-card" href="events/podcast-juguem-al-temps-ep2-2026/">
+          <div class="acts-thumb acts-thumb-top"><img src="assets/events/cartell-podcast-juguem-al-temps-ep2-rebeca-cotano.jpg" alt="Pòdcast Temps de Bàsquet · Juguem al Temps · Episodi 2 amb Rebeca Cotano"/></div>
+          <div class="acts-body">
+            <div class="acts-top">
+              <span class="acts-badge" data-i18n="act.badge.celebrada">Celebrada</span>
+              <span class="acts-date" data-i18n="act.podcast2.meta">26 Novembre 2026 · 20:30–21:30 h · Temps Mort</span>
+            </div>
+            <h3 class="acts-title" data-i18n="act.podcast2.h4">Episodi 2 amb Rebeca Cotano</h3>
+            <p class="acts-lead" data-i18n="act.podcast2.p">Segon episodi del pòdcast «Juguem al Temps», gravat en directe al Temps Mort, amb Rebeca Cotano, capitana de l'equip femení de la Penya, com a convidada.</p>
+            <div class="acts-foot">
+              <div class="acts-tags">
+                <span class="acts-tag" data-i18n="tag.podcast">Pòdcast</span>
+                <span class="acts-tag" data-i18n="tag.comunitat">Comunitat</span>
+              </div>
+              <span class="acts-more" data-i18n="act.escoltaepisodi">Escolta l'episodi →</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- Celebrada · Episodi 1 (enllaça a la pàgina) -->
+      <article class="acts-item" data-status="done" data-date="2026-11-12">
+        <a class="acts-card" href="events/podcast-juguem-al-temps-ep1-2026/">
+          <div class="acts-thumb acts-thumb-top"><img src="assets/events/cartell-podcast-juguem-al-temps-ep1-jose-hita.jpg" alt="Pòdcast Temps de Bàsquet · Juguem al Temps · Episodi 1 amb Jose Hita"/></div>
+          <div class="acts-body">
+            <div class="acts-top">
+              <span class="acts-badge" data-i18n="act.badge.celebrada">Celebrada</span>
+              <span class="acts-date" data-i18n="act.podcast1.meta">12 Novembre 2026 · 20:30–21:30 h · Temps Mort</span>
+            </div>
+            <h3 class="acts-title" data-i18n="act.podcast1.h4">Episodi 1 amb Jose Hita</h3>
+            <p class="acts-lead" data-i18n="act.podcast1.p">Primer episodi del pòdcast «Juguem al Temps», gravat en directe al Temps Mort, amb Jose Hita com a convidat.</p>
+            <div class="acts-foot">
+              <div class="acts-tags">
+                <span class="acts-tag" data-i18n="tag.podcast">Pòdcast</span>
+                <span class="acts-tag" data-i18n="tag.comunitat">Comunitat</span>
+              </div>
+              <span class="acts-more" data-i18n="act.escoltaepisodi">Escolta l'episodi →</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+    </div>
+
+    <!-- VOLS PARTICIPAR? — formulari Netlify (assets/js/podcast-form.js) -->
+    <div class="podcast-participa" id="podcast-participa">
+      <h3 class="podcast-participa-title" data-i18n="podcast.part.h3">Vols participar?</h3>
+      <p class="podcast-participa-intro" data-i18n="podcast.part.p">Vols venir de convidat, coneixes algú amb una bona història de bàsquet o t'agradaria ajudar-nos a fer el pòdcast? Explica'ns-ho i et direm alguna cosa.</p>
+      <form id="podcast-form" name="podcast-participa" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="podcast-participa"/>
+        <p style="display:none;"><label>No omplis això: <input name="bot-field"/></label></p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pc-nom"><span data-i18n="podcast.f.nom">Nom</span> <span class="req">*</span></label>
+            <input type="text" id="pc-nom" name="nom" required autocomplete="name" data-i18n-ph="podcast.f.nom.ph" placeholder="Ex: Marta García"/>
+          </div>
+          <div class="form-group">
+            <label for="pc-contacte"><span data-i18n="podcast.f.contacte">Correu o telèfon</span> <span class="req">*</span></label>
+            <input type="text" id="pc-contacte" name="contacte" required data-i18n-ph="podcast.f.contacte.ph" placeholder="Per poder-te respondre"/>
+          </div>
+          <div class="form-group full">
+            <label for="pc-tipus"><span data-i18n="podcast.f.tipus">Què vols fer?</span> <span class="req">*</span></label>
+            <select id="pc-tipus" name="tipus" required>
+              <option value="" data-i18n="podcast.f.tipus.sel">Tria una opció...</option>
+              <option value="Vull ser convidat/da" data-i18n="podcast.f.tipus.convidat">Vull ser convidat/da</option>
+              <option value="Vull proposar algú" data-i18n="podcast.f.tipus.proposar">Vull proposar algú</option>
+              <option value="Vull col·laborar en el pòdcast" data-i18n="podcast.f.tipus.collaborar">Vull col·laborar en el pòdcast</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="pc-missatge" data-i18n="podcast.f.missatge">Explica'ns-ho</label>
+            <textarea id="pc-missatge" name="missatge" data-i18n-ph="podcast.f.missatge.ph" placeholder="Qui ets, a qui proposes, de què t'agradaria parlar..."></textarea>
+          </div>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-submit" data-i18n="podcast.f.submit">Enviar →</button>
+          <span class="form-note" data-i18n="podcast.f.note">Només farem servir aquestes dades per contactar-te sobre el pòdcast.</span>
+        </div>
+      </form>
+      <div class="form-success" id="podcast-success" role="status">
+        <h4 data-i18n="podcast.ok.title">Gràcies!</h4>
+        <p data-i18n="podcast.ok.desc">Hem rebut el teu missatge. Ens posarem en contacte amb tu aviat.</p>
+      </div>
     </div>
 
   </div>
@@ -2109,6 +2217,7 @@
 <!-- Targeta destacada del bento (abans d'i18n.js perquè setLang tradueixi el que hi copia) -->
 <script src="assets/js/bento-destacat.js"></script>
 <script src="assets/js/bento-colabs.js"></script>
+<script src="assets/js/podcast-form.js"></script>
 
 <!-- ========== SISTEMA D'IDIOMES ========== -->
 <script src="assets/js/i18n.js"></script>
@@ -2414,6 +2523,32 @@
   </div>
 </div>
 <script src="assets/js/podcast3-modal.js"></script>
+
+<!-- ── MODAL: Activitat de Nadal · AAVV Canyadó ── -->
+<div id="nadal-modal-overlay">
+  <div id="nadal-modal">
+    <button id="nadal-modal-close" onclick="document.getElementById('nadal-modal-overlay').classList.remove('active')">✕</button>
+    <img class="modal-img" src="assets/events/cartell-activitat-nadal-canyado-2026.jpg" alt="Cartell Activitat de Nadal · Juguem a Bàsquet i AAVV Canyadó · 20 de desembre"/>
+    <div class="modal-body">
+      <h3>Activitat de <span style="color:#FF6A1A">Nadal</span></h3>
+      <div class="modal-meta">
+        <span>🗓️ Diumenge 20 de desembre de 2026</span>
+        <span>🕙 A partir de les 11:00 h</span>
+        <span>📍 Barri de Canyadó, Badalona</span>
+        <span>🏀 Per a la canalla d'entre 6 i 12 anys</span>
+      </div>
+      <p class="modal-desc">Matí de bàsquet amb esperit nadalenc per a la canalla del barri de Canyadó.<br><br>Organitzada per Juguem a Bàsquet Badalona i l'AAVV Canyadó.</p>
+      <div class="modal-tags">
+        <span class="event-tag">Infantil</span>
+        <span class="event-tag">Barri</span>
+        <span class="event-tag" style="background:rgba(255,106,26,.25);">● Pròxima</span>
+      </div>
+      <a href="assets/events/cartell-activitat-nadal-canyado-2026.jpg" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#FF6A1A;color:white;padding:11px 22px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:0.5px;text-decoration:none;margin-top:4px;">Veure cartell ↗</a>
+      <button class="modal-close-bottom" onclick="document.getElementById('nadal-modal-overlay').classList.remove('active')" data-i18n="rep.modal.ok.close">Tancar</button>
+    </div>
+  </div>
+</div>
+<script src="assets/js/nadal-modal.js"></script>
 
 <script>
   window.openActModal = function (id) { var el = document.getElementById(id); if (el) el.classList.add('active'); };
