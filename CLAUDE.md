@@ -15,7 +15,7 @@ No llegeixis tots els documents. Busca el tema al mapa de sota i obre només el 
 | Pàgines d'esdeveniment (crear-ne una) | `events/_template.html`; exemples a `events/<slug>/index.html` |
 | Torneig 3x3: formulari d'inscripció | `events/_template-inscripcio-3x3.html` (instruccions a la capçalera) |
 | Torneig 3x3 Carmelites 2026 (obertura i tancament) | PR #12 i PR #21 (commit `0902a6e`); `FUTURES_FEATURES.md` § 3 |
-| Torneig 3x3 Can Dragó (desembre 2026) | `docs/planes/torneig-3x3-nova-pista.md` |
+| Torneig 3x3 Can Dragó (ajornat; reobrir-lo amb data nova) | `docs/planes/torneig-3x3-nova-pista.md` § Ajornament |
 | Tancar un esdeveniment (galeria + crònica) | `docs/planes/cronica-podcast-ep1.md`; `FUTURES_FEATURES.md` § 3 |
 | Pòdcast «Juguem al Temps»: crònica de l'ep. 2 (Rebeca Cotano) | `docs/planes/cronica-podcast-ep2.md` |
 | Portada (bento, destacat automàtic) | `docs/planes/evolucion-portada-bento.md` |

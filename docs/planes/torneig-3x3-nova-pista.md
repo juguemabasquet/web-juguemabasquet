@@ -56,6 +56,7 @@ Pendent:
 - Netlify, després de fusionar: comprovar que apareix el formulari `inscripcio-3x3-can-drago-2026` i que les notificacions per correu hi arriben (`docs/seguretat-comprovacions-manuals.md`).
 - Esborrar del panell de Netlify les inscripcions de prova, si n'hi ha.
 - Si s'arriba a 16 equips abans del 19/12, avançar `data-tancament` a les dues pàgines.
+- **Ajornat per mal temps** (vegeu «Ajornament» al final): quan hi hagi data nova, reobrir inscripcions amb el mateix formulari.
 - Després del torneig: tancament com al PR #21.
 
 ### Cartell dels organitzadors (02/12/2026)
@@ -72,3 +73,21 @@ Es substitueix el cartell per `Flyer_A5_info.pdf` (retallat a la mida final, sen
 ### Pagament (02/12/2026)
 
 **No hi ha Bizum**: es paga en efectiu (5 € per jugador) el dia del torneig, abans del primer partit. El formulari ja no demana pagar en inscriure's; l'organització confirma la plaça per correu, i les places (màxim 16) van per ordre d'inscripció.
+
+## Ajornament per mal temps (20/12/2026)
+
+El torneig del 19/12 no es va fer: s'ajorna per mal temps i la **nova data està per confirmar**. Quan hi hagi data, **es tornen a obrir les inscripcions amb el mateix formulari** (`inscripcio-3x3-can-drago-2026`), de manera que es mantenen els equips ja inscrits.
+
+Fet (branca `millora/3x3-can-drago-ajornat`):
+
+- `events/3x3-can-drago-2026/index.html`: atribut `data-ajornat` al botó d'inscripció. Amb l'atribut, l'etiqueta diu «Ajornada per mal temps», el botó queda desactivat («Ajornada · nova data per confirmar»), la data del 19/12 surt ratllada i apareix una nota per als equips inscrits (CA/EN/ES).
+- Portada: estat nou `data-status="postponed"` a la targeta d'Activitats (color vermell a `assets/css/styles.css`) i textos `act3x3cd.*` nous a `assets/js/i18n.js`.
+- `assets/js/bento-destacat.js`: les activitats ajornades no es destaquen al bento (abans sortia com a «Celebrada»).
+- `inscripcio.html` no es toca: ja està tancat per `data-tancament`.
+
+Per tornar-lo a obrir quan hi hagi data nova:
+
+1. `events/3x3-can-drago-2026/index.html`: treure `data-ajornat`, posar la data nova a `f.date` (CA/EN/ES), al `<title>` i al comentari de la capçalera, i un `data-tancament` nou al botó.
+2. `events/3x3-can-drago-2026/inscripcio.html`: el mateix `data-tancament` al `<form>` i la data als textos del formulari i del reglament.
+3. `index.html`: targeta amb `data-status="soon"`, `data-date` nova i els textos `act3x3cd.*` a `assets/js/i18n.js` («Inscripcions obertes», data, botó «Inscriu el teu equip →»).
+4. Avisar per correu els equips inscrits de la nova data.

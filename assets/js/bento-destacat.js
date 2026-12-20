@@ -3,7 +3,7 @@
 // - Pòdcast (2×2): tria del timeline de #podcast.
 // Per a cada timeline: l'element celebrat fa ≤ DIES_CELEBRADA dies, si n'hi ha; si no, el pròxim
 // (ordenats per data-date); i si no n'hi ha cap de futur, l'últim celebrat. Els timelines són
-// l'única font: només cal mantenir data-date i data-status.
+// l'única font: només cal mantenir data-date i data-status. Les ajornades (data-status="postponed") no es destaquen.
 // Per provar-ho amb una altra data: index.html?avui=2026-12-18
 (function () {
   function avui() {
@@ -24,7 +24,7 @@
   }
 
   function tria(selector) {
-    var items = Array.prototype.slice.call(document.querySelectorAll(selector + ' .acts-item[data-date]'));
+    var items = Array.prototype.slice.call(document.querySelectorAll(selector + ' .acts-item[data-date]:not([data-status="postponed"])'));
     if (!items.length) return null;
     var hoy = avui();
     var passades = items.filter(function (el) { return el.dataset.date < hoy; })

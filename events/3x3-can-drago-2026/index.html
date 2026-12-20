@@ -7,6 +7,8 @@
   Torneig 3x3 Can Dragó (19/12/2026), a partir de la pàgina oberta del 3x3
   Carmelites (git show 0902a6e~1:events/3x3-carmelites-2026/index.html).
   Tancament automàtic: data-tancament del botó d'inscripció.
+  Ajornat per mal temps (20/12/2026): data-ajornat al botó. Quan hi hagi data nova, treure
+  data-ajornat, posar la data nova a f.date i al <title> i un data-tancament nou aquí i a inscripcio.html.
 -->
 <title>Christmas Fire · Torneig 3x3 · Can Dragó · 19 Desembre 2026 · Juguem a Bàsquet</title>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,7 +59,7 @@
     <p class="event-sub" data-i18n="f.hero.sub">Christmas Fire · Bàsquet de carrer</p>
 
     <div class="event-meta">
-      <span class="meta-pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="f.date">19 de desembre de 2026</span></span>
+      <span class="meta-pill" id="event-date"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="f.date">19 de desembre de 2026</span></span>
       <span class="meta-pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="f.time">16:00 – 21:00 h</span></span>
       <a class="meta-pill" href="https://maps.app.goo.gl/LNzmNGzV5Y7c3d4w9" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="f.location">Eurofitness Can Dragó · Barcelona</span></a>
       <span class="meta-pill"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7a6 6 0 1 0 0 10"/><path d="M4 11h9M4 15h7"/></svg><span data-i18n="f.price">5€ per jugador</span></span>
@@ -76,7 +78,8 @@
 
     <!-- CTA -->
     <div class="event-cta">
-      <a href="inscripcio.html" class="cta-btn" id="cta-inscripcio" data-tancament="2026-12-19T12:00:00+01:00" data-i18n="c.cta">Inscriu el teu equip →</a>
+      <a href="inscripcio.html" class="cta-btn" id="cta-inscripcio" data-tancament="2026-12-19T12:00:00+01:00" data-ajornat data-i18n="c.cta">Inscriu el teu equip →</a>
+      <p class="cta-note" id="cta-ajornat-note" data-i18n="c.postponed.note" hidden>Nova data per confirmar. Els equips inscrits rebran la nova data per correu.</p>
       <a href="https://www.instagram.com/juguemabasquet/" target="_blank" rel="noopener" class="cta-secondary" data-i18n="c.ig">Segueix @juguemabasquet per més info →</a>
     </div>
   </div>
@@ -98,12 +101,15 @@ const TRAD = {
     'f.back': '← Inici',
     'f.badge': 'Inscripcions obertes',
     'f.badge.closed': 'Inscripcions tancades',
+    'f.badge.postponed': 'Ajornada per mal temps',
     'f.hero.sub': 'Christmas Fire · Bàsquet de carrer',
     'f.date': '19 de desembre de 2026',
     'f.time': '16:00 – 21:00 h', 'f.location': 'Eurofitness Can Dragó · Barcelona',
     'f.price': '5€ per jugador',
     'c.zoom': 'Amplia',
     'c.cta': 'Inscriu el teu equip →', 'c.cta.closed': 'Inscripcions tancades',
+    'c.cta.postponed': 'Ajornada · nova data per confirmar',
+    'c.postponed.note': 'Nova data per confirmar. Els equips inscrits rebran la nova data per correu.',
     'c.ig': 'Segueix @juguemabasquet per més info →',
     'c.prizes.label': 'Premi',
     'c.prizes.winner': 'Equip guanyador', 'c.prizes.winnerval': "Pot per a l'equip guanyador · màxim 16 equips",
@@ -113,12 +119,15 @@ const TRAD = {
     'f.back': '← Home',
     'f.badge': 'Registrations open',
     'f.badge.closed': 'Registrations closed',
+    'f.badge.postponed': 'Postponed due to bad weather',
     'f.hero.sub': 'Christmas Fire · Street basketball',
     'f.date': '19 December 2026',
     'f.time': '4:00 – 9:00 pm', 'f.location': 'Eurofitness Can Dragó · Barcelona',
     'f.price': '5€ per player',
     'c.zoom': 'Zoom',
     'c.cta': 'Sign up your team →', 'c.cta.closed': 'Registrations closed',
+    'c.cta.postponed': 'Postponed · new date to be confirmed',
+    'c.postponed.note': 'New date to be confirmed. Registered teams will receive the new date by email.',
     'c.ig': 'Follow @juguemabasquet for more info →',
     'c.prizes.label': 'Prize',
     'c.prizes.winner': 'Winning team', 'c.prizes.winnerval': 'Prize pot for the winning team · up to 16 teams',
@@ -128,12 +137,15 @@ const TRAD = {
     'f.back': '← Inicio',
     'f.badge': 'Inscripciones abiertas',
     'f.badge.closed': 'Inscripciones cerradas',
+    'f.badge.postponed': 'Aplazada por mal tiempo',
     'f.hero.sub': 'Christmas Fire · Básquet de calle',
     'f.date': '19 de diciembre de 2026',
     'f.time': '16:00 – 21:00 h', 'f.location': 'Eurofitness Can Dragó · Barcelona',
     'f.price': '5€ por jugador',
     'c.zoom': 'Ampliar',
     'c.cta': 'Inscribe a tu equipo →', 'c.cta.closed': 'Inscripciones cerradas',
+    'c.cta.postponed': 'Aplazada · nueva fecha por confirmar',
+    'c.postponed.note': 'Nueva fecha por confirmar. Los equipos inscritos recibirán la nueva fecha por correo.',
     'c.ig': 'Sigue @juguemabasquet para más info →',
     'c.prizes.label': 'Premio',
     'c.prizes.winner': 'Equipo ganador', 'c.prizes.winnerval': 'Bote para el equipo ganador · máximo 16 equipos',
@@ -153,14 +165,20 @@ function setLang(lang) {
   });
 }
 
-// Close registrations automatically at the deadline: the button stops linking to the form
+// Close registrations automatically at the deadline, or straight away if the event is postponed:
+// the button stops linking to the form
 const cta = document.getElementById('cta-inscripcio');
-if (Date.now() >= new Date(cta.dataset.tancament).getTime()) {
+const ajornat = cta.hasAttribute('data-ajornat');
+if (ajornat || Date.now() >= new Date(cta.dataset.tancament).getTime()) {
   cta.removeAttribute('href');
   cta.style.pointerEvents = 'none';
   cta.style.opacity = '.45';
-  cta.setAttribute('data-i18n', 'c.cta.closed');
-  document.getElementById('event-badge').setAttribute('data-i18n', 'f.badge.closed');
+  cta.setAttribute('data-i18n', ajornat ? 'c.cta.postponed' : 'c.cta.closed');
+  document.getElementById('event-badge').setAttribute('data-i18n', ajornat ? 'f.badge.postponed' : 'f.badge.closed');
+}
+if (ajornat) {
+  document.getElementById('event-date').style.textDecoration = 'line-through';
+  document.getElementById('cta-ajornat-note').hidden = false;
 }
 
 // Init with the main site language (localStorage)

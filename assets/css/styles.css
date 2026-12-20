@@ -2914,6 +2914,7 @@ footer.page-section, footer.footer { background: #fff !important; color: #0a0a0a
 .acts-item { position: relative; margin-bottom: 20px; --st: #FF6A1A; }
 .acts-item[data-status="live"] { --st: #2b4fb8; }
 .acts-item[data-status="done"] { --st: #2e6b3a; }
+.acts-item[data-status="postponed"] { --st: #b3261e; }
 .acts-item::before { content: ''; position: absolute; left: -39px; top: 30px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--st); box-shadow: 0 0 0 4px #fff; z-index: 1; }
 .acts-card { display: flex; gap: 22px; background: #fff; border: 1px solid rgba(0,0,0,0.1); border-left: 5px solid var(--st); border-radius: 16px; padding: 20px; box-shadow: 0 3px 14px rgba(0,0,0,0.05); transition: transform .18s ease, box-shadow .18s ease; cursor: pointer; text-decoration: none; color: inherit; }
 .acts-card:hover { transform: translateX(5px); box-shadow: 0 14px 34px rgba(0,0,0,0.11); }
@@ -2926,6 +2927,7 @@ footer.page-section, footer.footer { background: #fff !important; color: #0a0a0a
 .acts-item[data-status="soon"] .acts-badge { color: #d9540a; background: #fff1e8; border: 1px solid #ffcfa8; }
 .acts-item[data-status="live"] .acts-badge { color: #2b4fb8; background: #eaf0ff; border: 1px solid #c7d5ff; }
 .acts-item[data-status="done"] .acts-badge { color: #2e6b3a; background: #eef5ef; border: 1px solid #cfe6d3; }
+.acts-item[data-status="postponed"] .acts-badge { color: #b3261e; background: #fdecea; border: 1px solid #f5c6c2; }
 .acts-date { font-size: 12px; font-weight: 700; color: #6b6b6b; text-transform: uppercase; letter-spacing: .08em; }
 .acts-title { font-family: 'Bungee', sans-serif; font-size: clamp(16px,1.9vw,22px); color: #0a0a0a; line-height: 1.15; margin: 0 0 8px; }
 .acts-title .accent { color: #FF6A1A; }
