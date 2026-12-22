@@ -106,7 +106,15 @@ Fet:
 - La imatge és decorativa (`alt=""`): el text de la targeta ja diu què és.
 - L'SVG animat dels cascos queda a l'historial (commit `9e29d02`) per si s'hi vol tornar.
 
+### Episodi 4 (22/12/2026, branca `feature/podcast-ep4`)
+
+- Ep. 4 amb Xavi Duatis, dimecres 30/12/2026 a les 20:30 al Temps Mort: item «Pròxima» al capdamunt del timeline de `#podcast`, modal `podcast4-modal` (`assets/js/podcast4-modal.js`), cartell `assets/events/cartell-podcast-juguem-al-temps-ep4-xavi-duatis.jpg` i claus `act.podcast4.*`. El cartell només diu l'hora d'inici; s'ha posat 20:30–21:30 com els altres.
+- El text estàtic de la targeta 2×2 del bento ja és el de l'ep. 4.
+- L'ep. 3 passa a «Celebrada», però manté el seu modal fins que tingui crònica.
+- Per afegir el pròxim episodi: copiar l'item i el modal de l'últim «Pròxima», afegir el seu id als selectors `#podcastN-modal*` de `styles.css` (bloc de modals, línies 456-533) i les claus `act.podcastN.*` en CA/EN/ES.
+
 ## Pendent
 
 - Provar el formulari en un deploy preview de Netlify i comprovar que arriba al panell de Forms (cal activar-ne les notificacions per correu).
-- En tancar l'ep. 3 (17/12): crònica com les anteriors, i l'item passa a «Celebrada» al timeline de `#podcast`.
+- Crònica de l'ep. 3 (17/12) com les anteriors: l'item del timeline passa d'obrir el modal a enllaçar a `events/podcast-juguem-al-temps-ep3-2026/`.
+- En tancar l'ep. 4 (30/12): crònica i item a «Celebrada».
